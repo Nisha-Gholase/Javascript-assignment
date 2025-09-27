@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DOM Example</title>
+</head>
+<body>
+    <h1 id="main-heading">Hello, World!</h1>
+    <p class="description">This is a simple paragraph.</p>
+    <button id="change-btn">Change Text</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Switcher (DOM Example)</title>
+  <style>
+    /* Basic Reset */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+      background: #f0f4f8;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    img {
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      margin-bottom: 20px;
+      transition: 0.3s ease;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      background-color: #007bff;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 20px;
+      }
+
+      button {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Click to Change the Image</h1>
+
+  <img id="mainImage" src="./image/a1.jpg?text=First+Image" alt="Image" />
+
+  <button onclick="changeImage()">Change Image</button>
+
+  <script>
+    let isFirstImage = true;
+
+    function changeImage() {
+      const img = document.getElementById("mainImage");
+      
+      if (isFirstImage) {
+        img.src = "./image/a1.jpg?text=Second+Image";
+      } else {
+        img.src = "./image/a2.jpg?text=First+Image";
+      }
+
+      isFirstImage = !isFirstImage;
+    }
+  </script>
+  
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search in an Array</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6fc;
+      display: flex;
+      justify-content: center;
+      margin-top: 50px;
+    }
+
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      width: 420px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    input {
+      padding: 8px;
+      width: 60%;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      padding: 8px 12px;
+      margin-left: 5px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      background: #007bff;
+      color: white;
+    }
+
+    #arrayDisplay {
+      margin-top: 20px;
+      padding: 12px;
+      background: #f9f9f9;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .item {
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: #eaeaea;
+    }
+
+    .highlight {
+      background: #28a745;
+      color: white;
+      font-weight: bold;
+    }
+
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>3. Search in an Array</h2>
+    <input type="text" id="searchInput" placeholder="Enter value to search">
+    <button id="searchBtn">Search</button>
+
+    <div id="arrayDisplay"></div>
+    <p id="result"></p>
+  </div>
+
+  <script>
+    // Predefined array
+    const cars = ["BMW", "Audi", "Mercedes", "Toyota", "Honda", "Ford", "Kia"];
+    const arrayDisplay = document.getElementById("arrayDisplay");
+    const result = document.getElementById("result");
+
+    // Function to render array
+    function renderArray(highlightIndex = -1) {
+      arrayDisplay.innerHTML = "";
+      cars.forEach((car, index) => {
+        const span = document.createElement("span");
+        span.textContent = car;
+        span.classList.add("item");
+        if (index === highlightIndex) {
+          span.classList.add("highlight");
+        }
+        arrayDisplay.appendChild(span);
+      });
+    }
+
+    // Initial render
+    renderArray();
+
+    // Search function
+    document.getElementById("searchBtn").onclick = () => {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const index = cars.findIndex(car => car.toLowerCase() === query);
+
+      if (index !== -1) {
+        renderArray(index);
+        result.textContent = cars[index];
+        result.style.color = "green";
+      } else {
+        renderArray();
+        result.textContent = "No matches found";
+        result.style.color = "red";
+      }
+    };
+  </script>
+
+</body>
+</html>

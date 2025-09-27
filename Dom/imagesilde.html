@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Image Slider</title>
+  <style>
+    #slider {
+      width: 400px;
+      height: 300px;
+      margin: 20px auto;
+      text-align: center;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="slider">
+    <img id="slideImage" src="" alt="Image Slider">
+    <br>
+    <button id="prevBtn">Previous</button>
+    <button id="nextBtn">Next</button>
+  </div>
+
+  <script>
+    // 1. Array of image URLs (you can use placeholders or your own)
+    const images = [
+      'https://thumbs.dreamstime.com/b/environment-earth-day-hands-trees-growing-seedlings-bokeh-green-background-female-hand-holding-tree-nature-field-118143566.jpg?text=Image+1',
+      'https://static.vecteezy.com/ti/photos-gratuite/t2/32143382-silhouette-de-solitaire-hommes-plein-de-tristesse-et-la-depression-sur-une-bord-de-riviere-ai-genere-photo.jpg?text=Image+2',
+      'https://images.ctfassets.net/hrltx12pl8hq/28ECAQiPJZ78hxatLTa7Ts/2f695d869736ae3b0de3e56ceaca3958/free-nature-images.jpg?fit=fill&w=1200&h=630?text=Image+3'
+    ];
+
+    // 2. Track current index
+    let currentIndex = 0;
+
+    // 3. Get image element
+    const slideImage = document.getElementById('slideImage');
+
+    // 4. Function to update image
+    function updateImage() {
+      slideImage.src = images[currentIndex];
+    }
+
+    // 5. Event listeners for buttons
+    document.getElementById('nextBtn').addEventListener('click', function() {
+      currentIndex = (currentIndex + 1) % images.length;
+      updateImage();
+    });
+
+    document.getElementById('prevBtn').addEventListener('click', function() {
+      currentIndex = (currentIndex - 1 + images.length) % images.length;
+      updateImage();
+    });
+
+    // 6. Auto slide every 3 seconds
+    setInterval(function() {
+      currentIndex = (currentIndex + 1) % images.length;
+      updateImage();
+    }, 3000);
+
+    // 7. Initial image load
+    updateImage();
+  </script>
+
+</body>
+</html>

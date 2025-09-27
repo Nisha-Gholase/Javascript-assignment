@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Marks Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6fc;
+      display: flex;
+      justify-content: center;
+      margin-top: 50px;
+    }
+
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      width: 420px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    input {
+      padding: 8px;
+      width: 55%;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      padding: 8px 12px;
+      margin-left: 5px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    #addBtn {
+      background: #007bff;
+      color: white;
+    }
+
+    #calcBtn {
+      background: #28a745;
+      color: white;
+    }
+
+    #resetBtn {
+      background: #dc3545;
+      color: white;
+    }
+
+    #results {
+      margin-top: 20px;
+      padding: 15px;
+      background: #f9f9f9;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      line-height: 1.6;
+    }
+
+    #results p {
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>2. Student Marks Calculator</h2>
+    <input type="number" id="markInput" placeholder="Enter a mark">
+    <button id="addBtn">Add Mark</button>
+    <br><br>
+    <button id="calcBtn">Calculate</button>
+    <button id="resetBtn">Reset</button>
+
+    <div id="results">
+      <p><strong>Total Marks:</strong> -</p>
+      <p><strong>Average Marks:</strong> -</p>
+      <p><strong>Highest Mark:</strong> -</p>
+      <p><strong>Lowest Mark:</strong> -</p>
+    </div>
+  </div>
+
+  <script>
+    let marks = [];
+
+    const markInput = document.getElementById("markInput");
+    const resultsDiv = document.getElementById("results");
+
+    // Function to update results
+    function updateResults(total, avg, high, low) {
+      resultsDiv.innerHTML = `
+        <p><strong>Total Marks:</strong> ${total}</p>
+        <p><strong>Average Marks:</strong> ${avg.toFixed(2)}</p>
+        <p><strong>Highest Mark:</strong> ${high}</p>
+        <p><strong>Lowest Mark:</strong> ${low}</p>
+      `;
+    }
+
+    // Add Mark
+    document.getElementById("addBtn").onclick = () => {
+      const mark = parseFloat(markInput.value);
+      if (!isNaN(mark) && mark >= 0) {
+        marks.push(mark);
+        alert("Mark added: " + mark);
+        markInput.value = "";
+      } else {
+        alert("Please enter a valid mark!");
+      }
+    };
+
+    // Calculate
+    document.getElementById("calcBtn").onclick = () => {
+      if (marks.length === 0) {
+        alert("No marks entered!");
+        return;
+      }
+
+      const total = marks.reduce((sum, m) => sum + m, 0);
+      const avg = total / marks.length;
+      const high = Math.max(...marks);
+      const low = Math.min(...marks);
+
+      updateResults(total, avg, high, low);
+    };
+
+    // Reset
+    document.getElementById("resetBtn").onclick = () => {
+      marks = [];
+      markInput.value = "";
+      resultsDiv.innerHTML = `
+        <p><strong>Total Marks:</strong> -</p>
+        <p><strong>Average Marks:</strong> -</p>
+        <p><strong>Highest Mark:</strong> -</p>
+        <p><strong>Lowest Mark:</strong> -</p>
+      `;
+      alert("All data has been reset!");
+    };
+  </script>
+
+</body>
+</html>
